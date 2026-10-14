@@ -6,8 +6,8 @@ import SpotCard from '@components/SpotCard.astro';
 import { site } from '@config/site';
 import { buildStructuredData, nearbySpots } from '@data/content';
 
-const title = `周辺スポット｜${site.attractionName}（${site.city}）`;
-const description = '菓子屋横丁と一緒に歩きたい時の鐘、蔵造りの町並み、川越まつり会館、川越氷川神社、大正浪漫夢通り、喜多院を紹介します。';
+const title = `菓子屋横丁周辺の観光スポット｜${site.city}の徒歩モデルコース`;
+const description = `${site.attractionName}から徒歩圏の時の鐘、蔵造りの町並み、川越まつり会館、川越氷川神社、喜多院へのモデルコース。60分・2時間・半日の滞在目安とおすすめ順番を紹介します。`;
 ---
 <Layout title={title} description={description} structuredData={buildStructuredData('/nearby/', title, description, [
     { name: 'ホーム', path: '/' },
@@ -29,6 +29,44 @@ const description = '菓子屋横丁と一緒に歩きたい時の鐘、蔵造�
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {nearbySpots.map((item) => <SpotCard item={item} />)}
     </div>
+  </section>
+
+  <section class="container-page pb-20">
+    <SectionHeader eyebrow="MODEL COURSE" title="菓子屋横丁発の徒歩モデルコース" description="横丁を拠点に、周辺の定番スポットを時間帯で組み合わせるプランです。混雑や撮影時間で前後するため、目安としてご活用ください。" />
+    <div class="grid gap-6 lg:grid-cols-3">
+      <article class="paper-card rounded-[1.7rem] p-6">
+        <p class="text-xs font-black uppercase tracking-[.2em] text-[var(--red)]">60分</p>
+        <h3 class="mt-2 font-serif text-xl font-bold text-[var(--wood)]">香りと石畳だけ味わう</h3>
+        <p class="mt-3 text-sm leading-7 text-[var(--muted)]">滞在目安：横丁 30分＋時の鐘 15分＋蔵造り散策 15分。</p>
+        <ol class="mt-4 grid gap-2 text-sm leading-7 text-[var(--muted)]">
+          <li>・菓子屋横丁で飴・せんべい・芋菓子を少しずつ</li>
+          <li>・時の鐘まで徒歩約4分で写真</li>
+          <li>・蔵造りの町並みをぶらり戻る</li>
+        </ol>
+      </article>
+      <article class="paper-card rounded-[1.7rem] p-6">
+        <p class="text-xs font-black uppercase tracking-[.2em] text-[var(--red)]">2時間</p>
+        <h3 class="mt-2 font-serif text-xl font-bold text-[var(--wood)]">甘味＋蔵造り散歩</h3>
+        <p class="mt-3 text-sm leading-7 text-[var(--muted)]">滞在目安：横丁 45分＋川越まつり会館 30分＋カフェ休憩 30分＋時の鐘 15分。</p>
+        <ol class="mt-4 grid gap-2 text-sm leading-7 text-[var(--muted)]">
+          <li>・菓子屋横丁で食べ歩き</li>
+          <li>・川越まつり会館で山車・資料</li>
+          <li>・カフェかベーカリーで休憩</li>
+          <li>・一番街・時の鐘を散策</li>
+        </ol>
+      </article>
+      <article class="paper-card rounded-[1.7rem] p-6">
+        <p class="text-xs font-black uppercase tracking-[.2em] text-[var(--red)]">半日</p>
+        <h3 class="mt-2 font-serif text-xl font-bold text-[var(--wood)]">川越の定番を一筆書き</h3>
+        <p class="mt-3 text-sm leading-7 text-[var(--muted)]">滞在目安：本川越駅→蔵造り→横丁→氷川神社または喜多院、約3時間。</p>
+        <ol class="mt-4 grid gap-2 text-sm leading-7 text-[var(--muted)]">
+          <li>・本川越駅から蔵造りの町並み</li>
+          <li>・時の鐘・菓子屋横丁</li>
+          <li>・川越氷川神社または喜多院まで足を延ばす</li>
+        </ol>
+      </article>
+    </div>
+    <p class="mt-5 text-xs leading-6 text-[var(--muted)]">各スポットの開館日・開館時間・イベントは時期により変わります。最新は<a class="font-bold text-[var(--red)] underline decoration-dotted underline-offset-4" href={site.cityTourismUrl} target="_blank" rel="noopener noreferrer">川越市の観光ページ↗</a>・<a class="font-bold text-[var(--red)] underline decoration-dotted underline-offset-4" href={site.govtTourismUrl} target="_blank" rel="noopener noreferrer">{site.govtTourismName}↗</a>でご確認ください。</p>
   </section>
 
   <section class="container-page pb-20">

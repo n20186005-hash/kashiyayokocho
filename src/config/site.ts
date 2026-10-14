@@ -34,15 +34,15 @@ export const site = {
   phone: '049-222-5556（川越駅観光案内所）',
   latitude: 35.9250599,
   longitude: 139.4810513,
-  /** 最新评分：Google マップのユーザー評価（2026年9月時点） */
+  /** 最新评分：Google マップのユーザー評価（2026年10月時点） */
   ratingValue: 3.9,
-  reviewCount: 9689,
+  reviewCount: 9722,
   ratingSourceName: 'Google マップ（Google Maps）',
   /** 评价来源说明（页面展示用，评价内容不进入 JSON-LD） */
   ratingSourceNote:
-    'Google マップ（Google Maps）のユーザー評価を同期。同期時期：2026年9月。著作権は投稿者本人および Google マップに帰属します。',
-  ratingSourceNoteShort: '評価は Google マップのユーザー評価を引用（同期時期：2026年9月）',
-  ratingSyncedAt: '2026年9月',
+    'Google マップ（Google Maps）のユーザー評価を同期。同期時期：2026年10月。著作権は投稿者本人および Google マップに帰属します。',
+  ratingSourceNoteShort: '評価は Google マップのユーザー評価を引用（同期時期：2026年10月）',
+  ratingSyncedAt: '2026年10月',
   priceRange: '入場無料・買物は店舗ごと',
   openingHoursText: '店舗により異なります。目安は10:00〜17:00前後、休みは各店で異なります。',
   /** Google マップ共有短鏈 */

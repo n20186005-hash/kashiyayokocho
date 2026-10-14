@@ -6,8 +6,8 @@ import SpotCard from '@components/SpotCard.astro';
 import { site } from '@config/site';
 import { buildStructuredData, foods } from '@data/content';
 
-const title = `周辺グルメ｜${site.attractionName}（${site.city}）`;
-const description = '菓子屋横丁と周辺で楽しみたい駄菓子、芋菓子、パン、ベーグル、うなぎ、和食の候補を旅行者目線でまとめました。';
+const title = `菓子屋横丁の食べ歩きおすすめ｜${site.city}名物・人気のお菓子ガイド`;
+const description = `${site.attractionName}で食べ歩きしたい芋菓子・飴・せんべい・だんご・麩菓子の種類と目安価格、営業時間の目安を紹介。周辺のランチやカフェもあわせてチェック。`;
 ---
 <Layout title={title} description={description} structuredData={buildStructuredData('/food/', title, description, [
     { name: 'ホーム', path: '/' },
@@ -29,6 +29,43 @@ const description = '菓子屋横丁と周辺で楽しみたい駄菓子、芋�
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {foods.map((item) => <SpotCard item={item} />)}
     </div>
+  </section>
+
+  <section class="container-page pb-20">
+    <SectionHeader eyebrow="EAT" title="横丁で買いたいお菓子の目安" description="店舗によって品ぞろえや価格は異なります。以下は旅行者がよく選ぶ種類と目安価格の一例です。" />
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <article class="paper-card rounded-[1.7rem] p-6">
+        <h3 class="font-serif text-xl font-bold text-[var(--wood)]">芋菓子（さつまいも）</h3>
+        <p class="mt-3 text-sm leading-7 text-[var(--muted)]">川越名物のさつまいもを使った焼き菓子や「いも恋」系の和菓子。温かいものは散策中のおやつにぴったりです。</p>
+        <p class="mt-3 rounded-2xl bg-white/70 p-3 text-sm font-bold text-[var(--wood)]">目安価格：1品 100〜300円程度</p>
+      </article>
+      <article class="paper-card rounded-[1.7rem] p-6">
+        <h3 class="font-serif text-xl font-bold text-[var(--wood)]">飴・ハッカ飴</h3>
+        <p class="mt-3 text-sm leading-7 text-[var(--muted)]">横丁らしい飴玉や、ニッキ・ハッカの甘い匂いが特徴の飴。店先で種類を眺めるだけでも楽しい定番エリアです。</p>
+        <p class="mt-3 rounded-2xl bg-white/70 p-3 text-sm font-bold text-[var(--wood)]">目安価格：1袋 100〜300円程度</p>
+      </article>
+      <article class="paper-card rounded-[1.7rem] p-6">
+        <h3 class="font-serif text-xl font-bold text-[var(--wood)]">せんべい</h3>
+        <p class="mt-3 text-sm leading-7 text-[var(--muted)]">醤油の焼ける香りが特徴の磯せんべいや、その場で焼くタイプも。香りの「かおり風景100選」を代表する品のひとつです。</p>
+        <p class="mt-3 rounded-2xl bg-white/70 p-3 text-sm font-bold text-[var(--wood)]">目安価格：1枚 150〜400円程度</p>
+      </article>
+      <article class="paper-card rounded-[1.7rem] p-6">
+        <h3 class="font-serif text-xl font-bold text-[var(--wood)]">だんご・餅菓子</h3>
+        <p class="mt-3 text-sm leading-7 text-[var(--muted)]">みたらしやきなこなど、歩きながら食べやすい一口サイズ。甘じょっぱい味が食べ歩きに合います。</p>
+        <p class="mt-3 rounded-2xl bg-white/70 p-3 text-sm font-bold text-[var(--wood)]">目安価格：1本 100〜200円程度</p>
+      </article>
+      <article class="paper-card rounded-[1.7rem] p-6">
+        <h3 class="font-serif text-xl font-bold text-[var(--wood)]">麩菓子</h3>
+        <p class="mt-3 text-sm leading-7 text-[var(--muted)]">色とりどりのかわいい干し菓子。小さな袋に詰め直してもらえる店も多く、お土産にも向いています。</p>
+        <p class="mt-3 rounded-2xl bg-white/70 p-3 text-sm font-bold text-[var(--wood)]">目安価格：1袋 100〜300円程度</p>
+      </article>
+      <article class="paper-card rounded-[1.7rem] p-6">
+        <h3 class="font-serif text-xl font-bold text-[var(--wood)]">駄菓子</h3>
+        <p class="mt-3 text-sm leading-7 text-[var(--muted)]">学校帰りの子どもが立ち寄る駄菓子屋の記憶を残すエリア。懐かしい品が少額で買えるのが魅力です。</p>
+        <p class="mt-3 rounded-2xl bg-white/70 p-3 text-sm font-bold text-[var(--wood)]">目安価格：1個 10〜100円程度</p>
+      </article>
+    </div>
+    <p class="mt-5 text-xs leading-6 text-[var(--muted)]">価格はあくまで目安です。営業時間や売り切れは各店舗で異なるため、目当ての店がある場合は当日の掲示や公式情報をご確認ください。</p>
   </section>
 
   <section class="container-page grid gap-6 pb-20 lg:grid-cols-3">

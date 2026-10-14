@@ -16,10 +16,10 @@ import EventsCalendar from '@components/EventsCalendar.astro';
 import Accessibility from '@components/Accessibility.astro';
 import SaveButton from '@components/SaveButton.astro';
 import { site } from '@config/site';
-import { buildStructuredData, foods, highlights, nearbySpots, visitFacts, faq, modelPlans, googleRating } from '@data/content';
+import { buildStructuredData, foods, highlights, nearbySpots, visitFacts, faq, modelPlans } from '@data/content';
 
-const title = `${site.attractionName}（${site.city}）｜観光ガイド・場所・アクセス・周辺スポット`;
-const description = `${site.region}${site.city}元町の${site.attractionName}（${site.attractionLatinName}）の観光ガイド。Google マップのユーザー評価 ${googleRating.value} / 5（${googleRating.countLabel}件・同期時期 ${googleRating.syncedAt}）、所在地、営業時間、行き方、周辺の${site.nearbyLandmarks[0]}・${site.nearbyLandmarks[1]}、周辺グルメ、FAQをまとめています。`;
+const title = `菓子屋横丁｜${site.city}の食べ歩き・営業時間・アクセス観光ガイド`;
+const description = `${site.city}の人気観光スポット「${site.attractionName}」を楽しむための旅行ガイド。食べ歩きにおすすめのお菓子、営業時間の目安、駐車場、最寄り駅、周辺観光スポットを紹介します。`;
 const structuredData = buildStructuredData('/', title, description, [
   { name: 'ホーム', path: '/' },
   { name: site.region },
@@ -30,7 +30,7 @@ const entityChain = [site.attractionName, site.city, site.region, site.country];
 ---
 <Layout title={title} description={description} structuredData={structuredData}>
   <PageHero
-    title={`${site.attractionName}（${site.city}）`}
+    title={`${site.city}・${site.attractionName} 観光ガイド`}
     description={site.entityLead}
     image={site.heroImage}
     imageAlt={`${site.attractionName} - ${site.city}・${site.country}の石畳と店先の風景`}
