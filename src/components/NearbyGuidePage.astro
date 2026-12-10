@@ -2,19 +2,25 @@
 import Layout from '@layouts/Layout.astro';
 import { absoluteUrl } from '@config/site';
 import { nearbyAreaLabels, nearbyGuideHref, nearbyGuides, type NearbyGuide } from '@data/nearby-guides';
+import { nearbyHistorySources, nearbyVisitNotes } from '@data/nearby-visit-notes';
 import { withLang, type Lang } from '@i18n/index';
 
 interface Props { guide: NearbyGuide; lang: Lang }
 const { guide, lang } = Astro.props;
 const spot = guide[lang];
+const notes = nearbyVisitNotes[guide.slug][lang];
+const historySource = nearbyHistorySources[guide.slug] ?? guide.source;
 const ja = lang === 'ja';
 const area = nearbyAreaLabels[guide.area][lang];
 const index = withLang('/nearby/', lang);
 const page = nearbyGuideHref(guide.slug, lang);
 const address = ja ? `埼玉県川越市${guide.address}` : `${guide.enAddress}, Kawagoe, Saitama, Japan`;
-const mapQuery = encodeURIComponent(`${guide.ja.name} 川越市 ${guide.address}`);
-const map = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-const directions = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('菓子屋横丁 川越市')}&destination=${mapQuery}${guide.area === 'outskirts' ? '' : '&travelmode=walking'}`;
+const destination = `${guide.ja.name} 埼玉県川越市${guide.address}`;
+const mapSearch = new URLSearchParams({ api: '1', query: destination });
+const map = `https://www.google.com/maps/search/?${mapSearch}`;
+const routeSearch = new URLSearchParams({ api: '1', origin: '菓子屋横丁 埼玉県川越市元町2丁目', destination });
+if (guide.area !== 'outskirts') routeSearch.set('travelmode', 'walking');
+const directions = `https://www.google.com/maps/dir/?${routeSearch}`;
 const title = ja ? `${spot.name}の見どころ・アクセス｜川越` : `${spot.name} in Kawagoe | What to see and how to get there`;
 const rating = guide.rating;
 const operators = {
@@ -28,6 +34,11 @@ const operators = {
   none: null,
 };
 const operator = operators[guide.operator];
+const management = operator
+  ? guide.operator === 'self'
+    ? (ja ? `参拝・見学の案内は${operator}が行っています。` : `Visitor guidance is provided by ${operator}.`)
+    : (ja ? `管理・運営は${operator}が担っています。` : `Managed or operated by ${operator}.`)
+  : ja ? '見学できる範囲は下記の案内と現地の掲示をご確認ください。' : 'See the visitor information below and follow posted signs for public access.';
 const basics = [
   [ja ? '所在地' : 'Address', address],
   [ja ? 'エリア' : 'Area', area],
@@ -37,13 +48,20 @@ const basics = [
 const nearby = nearbyGuides.filter((item) => item.area === guide.area && item.slug !== guide.slug).slice(0, 3);
 const faq: { question: string; answer: string; link?: string; label?: string }[] = [
   { question: ja ? 'どこから向かうと分かりやすい？' : 'How do I find the entrance?', answer: spot.access },
+  notes.faq,
   {
     question: ja ? '開館時間や料金はどこで確認できる？' : 'Where can I check opening hours and admission?',
     answer: [spot.hours, spot.fee].filter(Boolean).join(ja ? '。' : ' '),
     link: guide.source,
     label: ja ? '施設・観光情報を確認する' : 'Check the visitor information',
   },
-  { question: ja ? '現地で何に注目するといい？' : 'What should I look for?', answer: spot.tip },
+  { question: ja ? '周辺の見どころと一緒に回れる？' : 'Can I combine this with another nearby stop?', answer: notes.route },
+  {
+    question: ja ? '地図ではどの場所を目的地にすればよい？' : 'What destination should I use on the map?',
+    answer: address,
+    link: map,
+    label: ja ? `${spot.name}の地図を開く` : `Open the map for ${spot.name}`,
+  },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -83,21 +101,27 @@ const headingClass = 'section-title mb-4 text-2xl font-black text-[var(--wood)]'
         <p class="mt-5 leading-8 text-[var(--muted)]">{spot.description}</p>
         {rating && <p class="mt-3 text-sm">{rating.value.toFixed(1)} / 5 · {rating.count.toLocaleString(lang)} {ja ? '件の評価' : 'ratings'}</p>}
         <div class="mt-5 flex flex-wrap gap-4">
-          <a href={map} class={linkClass}>{ja ? 'Google マップを開く' : 'Open in Google Maps'}</a>
-          <a href="#access" class={linkClass}>{ja ? '交通アクセス' : 'Getting there'}</a>
+          <a href={map} class={linkClass}>{ja ? `${spot.name}の地図` : `Map for ${spot.name}`}</a>
+          <a href={directions} class={linkClass}>{ja ? '菓子屋横丁からの経路' : 'Directions from Kashiya Yokocho'}</a>
         </div>
       </div>
       <figure class="paper-card overflow-hidden rounded-[1.7rem]">
         <img src={guide.photo} alt={spot.name} width="900" height="600" decoding="async" referrerpolicy="no-referrer" class="aspect-[3/2] h-auto w-full object-cover" />
-        <figcaption class="px-4 py-2 text-sm"><a class={linkClass} href={guide.credit}>{ja ? '写真の出典' : 'Photo source'}</a></figcaption>
+        <figcaption class="px-4 py-2 text-sm">{spot.name} · <a class={linkClass} href={guide.credit}>{ja ? '写真の出典' : 'Photo source'}</a></figcaption>
       </figure>
     </div>
   </div>
 
   <div class="container-page grid gap-6 pb-20">
+    <section id="about" class="paper-card rounded-[1.7rem] p-6 md:p-8">
+      <h2 class={headingClass}>{ja ? `${spot.name}について` : `About ${spot.name}`}</h2>
+      <p class="leading-8">{management}</p>
+      <p class="mt-3 leading-8">{notes.history}</p>
+      <a class:list={[linkClass, 'mt-3 inline-block']} href={historySource}>{ja ? '施設・文化財の案内' : 'Visitor and heritage information'}</a>
+    </section>
     <section class="paper-card rounded-[1.7rem] p-6 md:p-8">
-      <h2 class={headingClass}>{ja ? '見どころと見学のヒント' : 'What to see and visiting tips'}</h2>
-      <p class="leading-8">{spot.tip}</p>
+      <h2 class={headingClass}>{ja ? '現地で見ておきたいもの' : 'What to look for on site'}</h2>
+      <p class="leading-8">{notes.features}</p>
     </section>
     <section class="paper-card rounded-[1.7rem] p-6 md:p-8">
       <h2 class={headingClass}>{ja ? '基本情報' : 'Visitor information'}</h2>
@@ -113,6 +137,14 @@ const headingClass = 'section-title mb-4 text-2xl font-black text-[var(--wood)]'
       <h2 class={headingClass}>{ja ? '交通アクセス' : 'Getting there'}</h2>
       <p class="mb-4 leading-8">{spot.access}</p>
       <a class={linkClass} href={directions}>{ja ? '菓子屋横丁からの経路を表示' : 'Directions from Kashiya Yokocho'}</a>
+    </section>
+    <section class="paper-card rounded-[1.7rem] p-6 md:p-8">
+      <h2 class={headingClass}>{ja ? 'おすすめの回り方' : 'Suggested route'}</h2>
+      <p class="leading-8">{notes.route}</p>
+    </section>
+    <section class="paper-card rounded-[1.7rem] p-6 md:p-8">
+      <h2 class={headingClass}>{ja ? '写真と見学のヒント' : 'Photography and visiting tips'}</h2>
+      <p class="leading-8">{spot.tip}</p>
     </section>
     <section class="paper-card rounded-[1.7rem] p-6 md:p-8">
       <h2 class={headingClass}>{ja ? '旅行者の評価・口コミ' : 'Visitor ratings and reviews'}</h2>
