@@ -2,6 +2,8 @@
 import Layout from '@layouts/Layout.astro';
 import PageHero from '@components/PageHero.astro';
 import SectionHeader from '@components/SectionHeader.astro';
+import NearbyGuideDirectory from '@components/NearbyGuideDirectory.astro';
+import { existingSpotGuideHref } from '@data/nearby-guides';
 import SpotCard from '@components/SpotCard.astro';
 import { siteText } from '@i18n/site';
 import { buildStructuredDataEn, nearbySpots } from '@data/content.en';
@@ -30,9 +32,11 @@ const structuredData = buildStructuredDataEn('/en/nearby/', title, description, 
   <section class="container-page pb-16">
     <SectionHeader eyebrow="SPOTS" title="Nearby spot list" description="Times are walking estimates. Crowds, traffic lights and photo stops all add time, so build in slack." />
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {nearbySpots.map((item) => <SpotCard item={item} lang={lang} />)}
+      {nearbySpots.map((item) => <SpotCard item={item} lang={lang} guideHref={existingSpotGuideHref(item.id, 'en')} />)}
     </div>
   </section>
+
+  <NearbyGuideDirectory lang="en" />
 
   <section class="container-page pb-20">
     <div class="wood-card rounded-[2rem] p-8 md:p-10">

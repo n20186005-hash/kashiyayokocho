@@ -2,6 +2,8 @@
 import Layout from '@layouts/Layout.astro';
 import PageHero from '@components/PageHero.astro';
 import SectionHeader from '@components/SectionHeader.astro';
+import NearbyGuideDirectory from '@components/NearbyGuideDirectory.astro';
+import { existingSpotGuideHref } from '@data/nearby-guides';
 import SpotCard from '@components/SpotCard.astro';
 import { site } from '@config/site';
 import { buildStructuredData, nearbySpots } from '@data/content';
@@ -27,9 +29,11 @@ const description = `${site.attractionName}から徒歩圏の時の鐘、蔵造�
   <section class="container-page pb-16">
     <SectionHeader eyebrow="SPOTS" title="周辺スポットリスト" description="移動時間は徒歩目安です。混雑・信号・撮影時間で前後するため、余裕を持って回りましょう。" />
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {nearbySpots.map((item) => <SpotCard item={item} />)}
+      {nearbySpots.map((item) => <SpotCard item={item} guideHref={existingSpotGuideHref(item.id, 'ja')} />)}
     </div>
   </section>
+
+  <NearbyGuideDirectory lang="ja" />
 
   <section class="container-page pb-20">
     <SectionHeader eyebrow="MODEL COURSE" title="菓子屋横丁発の徒歩モデルコース" description="横丁を拠点に、周辺の定番スポットを時間帯で組み合わせるプランです。混雑や撮影時間で前後するため、目安としてご活用ください。" />
