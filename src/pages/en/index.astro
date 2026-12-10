@@ -4,6 +4,7 @@ import PageHero from '@components/PageHero.astro';
 import SectionHeader from '@components/SectionHeader.astro';
 import InfoPill from '@components/InfoPill.astro';
 import SpotCard from '@components/SpotCard.astro';
+import HomeNearbyGuides from '@components/HomeNearbyGuides.astro';
 import GoogleMap from '@components/GoogleMap.astro';
 import GoogleRating from '@components/GoogleRating.astro';
 import SourcesSection from '@components/SourcesSection.astro';
@@ -148,6 +149,7 @@ const entityChain = [st.attractionName, site.city, site.region, 'Japan'];
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {nearbySpots.slice(0, 3).map((item) => <SpotCard item={item} lang={lang} />)}
     </div>
+    <HomeNearbyGuides lang="en" />
     <div class="mt-8"><a href="/en/nearby/" class="btn-secondary">See nearby spots</a></div>
   </section>
 

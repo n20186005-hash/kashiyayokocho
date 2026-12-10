@@ -1,0 +1,23 @@
+---
+import { nearbyAreaLabels, nearbyAreas, nearbyGuideHref, nearbyGuides } from '@data/nearby-guides';
+import type { Lang } from '@i18n/index';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const heading = lang === 'ja' ? 'エリア別の観光ガイド' : 'Sightseeing guides by area';
+---
+<section class="container-page pb-16">
+  <h2 class="section-title mb-7 text-3xl font-black text-[var(--wood)]">{heading}</h2>
+  <div class="grid gap-5 md:grid-cols-2">
+    {nearbyAreas.map((area) => (
+      <section class="paper-card rounded-[1.7rem] p-6">
+        <h3 class="font-serif text-xl font-bold text-[var(--wood)]">{nearbyAreaLabels[area][lang]}</h3>
+        <ul class="mt-4 grid gap-3">
+          {nearbyGuides.filter((spot) => spot.area === area).map((spot) => (
+            <li><a class="font-bold text-[var(--red)] underline underline-offset-4" href={nearbyGuideHref(spot.slug, lang)}>{spot[lang].name}</a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</section>

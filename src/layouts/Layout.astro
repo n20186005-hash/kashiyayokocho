@@ -13,6 +13,7 @@ interface Props {
   imageAlt?: string;
   structuredData?: unknown;
   noindex?: boolean;
+  showSiteGeo?: boolean;
   lang?: Lang;
 }
 
@@ -23,6 +24,7 @@ const {
   imageAlt,
   structuredData,
   noindex = false,
+  showSiteGeo = true,
   lang,
 } = Astro.props;
 
@@ -82,8 +84,8 @@ const alternates = noindex
     <meta name="application-name" content={st.shortName} />
     <meta name="geo.region" content="JP-11" />
     <meta name="geo.placename" content={`${site.region}${site.city}`} />
-    <meta name="geo.position" content={`${site.latitude};${site.longitude}`} />
-    <meta name="ICBM" content={`${site.latitude}, ${site.longitude}`} />
+    {showSiteGeo && <meta name="geo.position" content={`${site.latitude};${site.longitude}`} />}
+    {showSiteGeo && <meta name="ICBM" content={`${site.latitude}, ${site.longitude}`} />}
     <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4}`}></script>
     <script is:inline define:vars={{ ga4: site.ga4 }}>
       window.dataLayer = window.dataLayer || [];

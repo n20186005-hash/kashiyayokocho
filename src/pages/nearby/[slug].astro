@@ -1,0 +1,14 @@
+---
+import NearbyGuidePage from '@components/NearbyGuidePage.astro';
+import { nearbyGuides, type NearbyGuide } from '@data/nearby-guides';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (() => nearbyGuides.map((guide) => ({
+  params: { slug: guide.slug },
+  props: { guide },
+}))) satisfies GetStaticPaths;
+
+interface Props { guide: NearbyGuide }
+const { guide } = Astro.props;
+---
+<NearbyGuidePage {guide} lang="ja" />
