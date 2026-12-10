@@ -23,6 +23,8 @@ const operators = {
   machikawa: ja ? '株式会社まちづくり川越（指定管理者）' : 'Machizukuri Kawagoe Co., Ltd. (designated operator)',
   yaoko: ja ? '株式会社ヤオコー' : 'Yaoko Co., Ltd.',
   self: spot.name,
+  yamazaki: ja ? '公益財団法人山崎美術館' : 'Yamazaki Art Museum Public Interest Foundation',
+  hattori: ja ? '服部家' : 'Hattori family',
   none: null,
 };
 const operator = operators[guide.operator];
@@ -33,7 +35,7 @@ const basics = [
   [ja ? '入場料' : 'Admission', spot.fee],
 ].filter(([, value]) => value);
 const nearby = nearbyGuides.filter((item) => item.area === guide.area && item.slug !== guide.slug).slice(0, 3);
-const faq = [
+const faq: { question: string; answer: string; link?: string; label?: string }[] = [
   { question: ja ? 'どこから向かうと分かりやすい？' : 'How do I find the entrance?', answer: spot.access },
   {
     question: ja ? '開館時間や料金はどこで確認できる？' : 'Where can I check opening hours and admission?',

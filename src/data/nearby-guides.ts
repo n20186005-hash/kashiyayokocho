@@ -27,7 +27,7 @@ export interface NearbyGuide {
   source: string;
   photo: string;
   credit: string;
-  operator: 'city' | 'street' | 'machikawa' | 'yaoko' | 'self' | 'none';
+  operator: 'city' | 'street' | 'machikawa' | 'yaoko' | 'self' | 'yamazaki' | 'hattori' | 'none';
   listingId: string | null;
   rating?: { value: number; count: number; date: Record<Lang, string>; source: string };
   ja: SpotText;
@@ -642,10 +642,10 @@ export const nearbyGuides: NearbyGuide[] = [
     "slug": "fujimi-turret-ruins",
     "area": "castle",
     "address": "郭町2-15",
-    "source": "https://www.kawagoe-kankou.net/kankou/fujimiyagura/",
+    "source": "https://www.city.kawagoe.saitama.jp/_res/projects/default_project/_page_/001/019/489/74770322537001735100369/r7_seirihyo.pdf#page=59",
     "photo": "https://tesshow.jp/saitama/kawagoe/images/sight/kruwa_fjimi.jpg",
     "credit": "https://tesshow.jp/saitama/kawagoe/sight_kruwa_fjimi.html",
-    "operator": "none",
+    "operator": "city",
     "listingId": null,
     "ja": {
       "name": "川越城富士見櫓跡",
@@ -696,7 +696,7 @@ export const nearbyGuides: NearbyGuide[] = [
     "slug": "osawa-house",
     "area": "old-town",
     "address": "元町1-15-2",
-    "source": "https://www.city.kawagoe.saitama.jp/kanko/k-spots/1011557/1011559.html",
+    "source": "https://www.city.kawagoe.saitama.jp/kurashi/bunka/1003787/1003798/1003800/1003815.html",
     "photo": "https://san-tatsu.jp/assets/uploads/2020/02/21105001/8f30a99c0c7a12dff1cf5e58e281b4d6-1500x1200.jpg",
     "credit": "https://san-tatsu.jp/spots/18435/",
     "operator": "none",
@@ -804,10 +804,10 @@ export const nearbyGuides: NearbyGuide[] = [
     "slug": "yamazaki-art-museum",
     "area": "old-town",
     "address": "仲町4-13",
-    "source": "https://koedo.or.jp/spot_195/",
+    "source": "https://www.koedo-kameya.com/sp.html",
     "photo": "https://cdn.4travel.jp/img/thumbnails/imk/tips_pict/17/54/51/650x450_17545171.jpg?updated_at=1601628184",
     "credit": "https://4travel.jp/dm_shisetsu/10013870",
-    "operator": "none",
+    "operator": "yamazaki",
     "listingId": null,
     "ja": {
       "name": "山崎美術館",
@@ -831,10 +831,10 @@ export const nearbyGuides: NearbyGuide[] = [
     "slug": "hattori-folk-museum",
     "area": "old-town",
     "address": "幸町6-8",
-    "source": "https://koedo.or.jp/spot_197/",
+    "source": "https://www.city.kawagoe.saitama.jp/kurashi/bunka/1003787/1003798/1003884/1003904/1003918.html",
     "photo": "https://livedoor.blogimg.jp/ofuroudo/imgs/2/0/208c48b2.jpg",
     "credit": "https://blog.livedoor.jp/ofuroudo/archives/52164772.html",
-    "operator": "none",
+    "operator": "hattori",
     "listingId": null,
     "ja": {
       "name": "服部民俗資料館",
@@ -858,7 +858,7 @@ export const nearbyGuides: NearbyGuide[] = [
     "slug": "former-yamakichi",
     "area": "old-town",
     "address": "仲町6-6",
-    "source": "https://www.kawagoe-kankou.net/kankou/yamakichi/",
+    "source": "https://www.mof.go.jp/public_relations/finance/202508/202508g.html",
     "photo": "https://blog-imgs-153-origin.fc2.com/k/e/n/keny72/7DSCN2066_convert_20220616230909.jpg",
     "credit": "https://keny72.blog.fc2.com/blog-entry-3710.html",
     "operator": "none",
