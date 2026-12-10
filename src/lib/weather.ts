@@ -83,14 +83,20 @@ export const getWeather = async (lat: number, lon: number): Promise<WeatherData>
     const c = j.current ?? {};
     const d = j.daily;
     const days: WeatherDay[] = d
-      ? d.time.map((date, i) => ({
-          date,
-          code: d.weather_code[i],
-          tmax: Math.round(d.temperature_2m_max[i]),
-          tmin: Math.round(d.temperature_2m_min[i]),
-          pop: d.precipitation_probability_max[i] ?? null,
-          uv: d.uv_index_max[i] ?? null,
-        }))
+      ? d.time.flatMap((date, i) => {
+          const code = d.weather_code[i];
+          const tmax = d.temperature_2m_max[i];
+          const tmin = d.temperature_2m_min[i];
+          if (code === undefined || tmax === undefined || tmin === undefined) return [];
+          return [{
+            date,
+            code,
+            tmax: Math.round(tmax),
+            tmin: Math.round(tmin),
+            pop: d.precipitation_probability_max[i] ?? null,
+            uv: d.uv_index_max[i] ?? null,
+          }];
+        })
       : [];
 
     const data: WeatherData = {
@@ -130,5 +136,5 @@ export const weekdayShort = (iso: string, lang: 'ja' | 'en' = 'ja'): string => {
   if (Number.isNaN(d.getTime())) return '';
   const wdJa = ['日', '月', '火', '水', '木', '金', '土'][d.getDay()];
   const wdEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
-  return lang === 'en' ? wdEn : wdJa;
+  return (lang === 'en' ? wdEn : wdJa) ?? '';
 };

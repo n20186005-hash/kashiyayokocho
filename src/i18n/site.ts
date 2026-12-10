@@ -21,7 +21,7 @@ type SiteText = {
   ratingSyncedAt: string;
   govtTourismName: string;
   cityTourismName: string;
-  nearbyLandmarks: string[];
+  nearbyLandmarks: [string, string];
 };
 
 const ja: SiteText = {

@@ -137,6 +137,7 @@ const extraQuestions: Readonly<Partial<Record<string, { question: Localized; ans
 
 export function visitorDetails(slug: string, lang: Lang) {
   const kind = kindsBySlug[slug];
+  if (!kind) throw new Error(`Missing visitor category for ${slug}`);
   const details = facilityDetails[slug];
   const hours = details?.hours ?? (kind === 'exterior' ? exteriorHours : kind === 'street' ? streetHours : undefined);
   const fee = details?.fee ?? (kind === 'exterior' ? exteriorFee : undefined);

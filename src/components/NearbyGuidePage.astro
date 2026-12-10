@@ -9,7 +9,8 @@ import { withLang, type Lang } from '@i18n/index';
 interface Props { guide: NearbyGuide; lang: Lang }
 const { guide, lang } = Astro.props;
 const spot = guide[lang];
-const notes = nearbyVisitNotes[guide.slug][lang];
+const notes = nearbyVisitNotes[guide.slug]?.[lang];
+if (!notes) throw new Error(`Missing ${lang} visitor notes for ${guide.slug}`);
 const visit = visitorDetails(guide.slug, lang);
 const hours = spot.hours ?? visit.hours;
 const fee = spot.fee ?? visit.fee;

@@ -7,7 +7,7 @@ interface Props {
   item: TripItem;
   tone?: 'light' | 'wood';
   lang?: Lang;
-  guideHref?: string;
+  guideHref?: string | undefined;
 }
 const { item, tone = 'light', lang = 'ja', guideHref } = Astro.props;
 
