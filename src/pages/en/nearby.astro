@@ -5,13 +5,48 @@ import SectionHeader from '@components/SectionHeader.astro';
 import NearbyGuideDirectory from '@components/NearbyGuideDirectory.astro';
 import { existingSpotGuideHref } from '@data/nearby-guides';
 import SpotCard from '@components/SpotCard.astro';
+import { site } from '@config/site';
 import { siteText } from '@i18n/site';
 import { buildStructuredDataEn, nearbySpots } from '@data/content.en';
+
+const walkingPlans = [
+  {
+    "time": "60 minutes",
+    "title": "Sweets, stone paving and the bell tower",
+    "stay": "Allow 30 minutes in the candy lane, 15 at the bell tower and 15 in the warehouse district.",
+    "steps": [
+      "Choose a few candies, rice crackers or sweet-potato treats in the lane.",
+      "Walk about four minutes to Toki no Kane for photos.",
+      "Stroll back through the warehouse district."
+    ]
+  },
+  {
+    "time": "2 hours",
+    "title": "Candy lane and warehouse district stroll",
+    "stay": "Allow 45 minutes in the candy lane, 30 at the festival museum, 30 for a café break and 15 at Toki no Kane.",
+    "steps": [
+      "Try a few sweets in the candy lane.",
+      "See the floats and exhibits at the Kawagoe Festival Museum.",
+      "Take a break at a café or bakery.",
+      "Explore Ichibangai and Toki no Kane."
+    ]
+  },
+  {
+    "time": "Half day",
+    "title": "Kawagoe’s classic sights in one walk",
+    "stay": "Allow about three hours from Hon-Kawagoe Station via the warehouse district and candy lane to Hikawa Shrine or Kitain.",
+    "steps": [
+      "Walk from Hon-Kawagoe Station to the warehouse district.",
+      "Visit Toki no Kane and Kashiya Yokocho.",
+      "Continue to Kawagoe Hikawa Shrine or Kitain."
+    ]
+  }
+];
 
 const lang = 'en' as const;
 const st = siteText(lang);
 const title = `Nearby spots | ${st.attractionName}`;
-const description = 'Toki no Kane bell tower, the kurazukuri warehouse district, the Kawagoe festival museum, Kawagoe Hikawa Shrine, Taisho Roman Yume Dori and Kitain — all walkable from Kashiya Yokocho.';
+const description = 'Toki no Kane bell tower, the kurazukuri warehouse district, the Kawagoe festival museum, Kawagoe Hikawa Shrine, Taisho Roman Yume Dori and Kitain — all walkable from Kashiya Yokocho. Includes 60-minute, two-hour and half-day routes.';
 const structuredData = buildStructuredDataEn('/en/nearby/', title, description, [
   { name: 'Home', path: '/en/' },
   { name: st.attractionName },
@@ -37,6 +72,28 @@ const structuredData = buildStructuredDataEn('/en/nearby/', title, description, 
   </section>
 
   <NearbyGuideDirectory lang="en" />
+
+  <section class="container-page pb-20">
+    <SectionHeader eyebrow="MODEL COURSES" title="Walking routes from Kashiya Yokocho" description="Use the candy lane as a base for these combinations of nearby sights. Allow extra time for crowds and photo stops." />
+    <div class="grid gap-6 lg:grid-cols-3">
+      {walkingPlans.map((plan) => (
+        <article class="paper-card rounded-[1.7rem] p-6">
+          <p class="text-xs font-black uppercase tracking-[.2em] text-[var(--red)]">{plan.time}</p>
+          <h3 class="mt-2 font-serif text-xl font-bold text-[var(--wood)]">{plan.title}</h3>
+          <p class="mt-3 text-sm leading-7 text-[var(--muted)]">{plan.stay}</p>
+          <ol class="mt-4 list-decimal space-y-2 pl-5 text-sm leading-7 text-[var(--muted)]">
+            {plan.steps.map((step) => <li>{step}</li>)}
+          </ol>
+        </article>
+      ))}
+    </div>
+    <p class="mt-5 text-xs leading-6 text-[var(--muted)]">
+      For current opening days, hours and events, check the
+      <a class="font-bold text-[var(--red)] underline decoration-dotted underline-offset-4" href={site.cityTourismUrl} target="_blank" rel="noopener noreferrer">Kawagoe City tourism page</a>
+      or the
+      <a class="font-bold text-[var(--red)] underline decoration-dotted underline-offset-4" href={site.govtTourismUrl} target="_blank" rel="noopener noreferrer">Koedo Kawagoe Tourism Association</a>.
+    </p>
+  </section>
 
   <section class="container-page pb-20">
     <div class="wood-card rounded-[2rem] p-8 md:p-10">
